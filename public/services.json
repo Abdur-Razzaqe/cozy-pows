@@ -1,0 +1,98 @@
+[
+  {
+    "serviceId": 1,
+    "serviceName": "Winter Coat Fitting for Dogs",
+    "providerName": "PawCare Studio",
+    "providerEmail": "info@pawcare.com",
+    "price": 25,
+    "rating": 4.9,
+    "slotsAvailable": 4,
+    "description": "Custom coat fitting and warm outfit options to keep your dog comfortable in the cold.",
+    "image": "https://i.postimg.cc/90H8dRn9/dog-coat.jpg",
+    "category": "Clothing"
+  },
+  {
+    "serviceId": 2,
+    "serviceName": "Winter Grooming & Paw Treatment",
+    "providerName": "CozyPets Grooming",
+    "providerEmail": "hello@cozypets.com",
+    "price": 30,
+    "rating": 4.8,
+    "slotsAvailable": 3,
+    "description": "Professional grooming with moisturizing paw balm and winter-safe shampoo.",
+    "image": "https://i.postimg.cc/KvCg4Gc1/paw-treatment.jpg",
+    "category": "Grooming"
+  },
+  {
+    "serviceId": 3,
+    "serviceName": "Thermal Bed Setup",
+    "providerName": "SnuggleHome Pet Care",
+    "providerEmail": "support@snugglehome.com",
+    "price": 40,
+    "rating": 5.0,
+    "slotsAvailable": 2,
+    "description": "Soft and warm thermal bedding for cats and dogs during freezing nights.",
+    "image": "https://i.postimg.cc/fy1gKh2N/warm-bed.jpg",
+    "category": "Comfort"
+  },
+  {
+    "serviceId": 4,
+    "serviceName": "Pet Nutrition Check-up",
+    "providerName": "HealthyPaws Clinic",
+    "providerEmail": "contact@healthypaws.com",
+    "price": 20,
+    "rating": 4.7,
+    "slotsAvailable": 5,
+    "description": "Winter diet consultation to ensure your pet gets enough vitamins and warmth.",
+    "image": "https://i.postimg.cc/W3sYt8Rt/pet-food.jpg",
+    "category": "Health"
+  },
+  {
+    "serviceId": 5,
+    "serviceName": "Winter Walks & Exercise",
+    "providerName": "FitTail Adventures",
+    "providerEmail": "walks@fittail.com",
+    "price": 18,
+    "rating": 4.6,
+    "slotsAvailable": 6,
+    "description": "Guided winter walks ensuring your pet stays active and safe outdoors.",
+    "image": "https://i.postimg.cc/VL7TRH5v/winter-walk.jpg",
+    "category": "Activity"
+  },
+  {
+    "serviceId": 6,
+    "serviceName": "Heated Water Bowl Installation",
+    "providerName": "WarmNest Supplies",
+    "providerEmail": "sales@warmnest.com",
+    "price": 15,
+    "rating": 4.9,
+    "slotsAvailable": 3,
+    "description": "Keep your pet’s water warm and fresh with our safe heated bowl setup.",
+    "image": "https://i.postimg.cc/BvH8M23H/water-bowl.jpg",
+    "category": "Accessories"
+  },
+  {
+    "serviceId": 7,
+    "serviceName": "Cat Sweater Custom Knitting",
+    "providerName": "WhiskerWear Studio",
+    "providerEmail": "craft@whiskerwear.com",
+    "price": 22,
+    "rating": 5.0,
+    "slotsAvailable": 4,
+    "description": "Adorable handmade sweaters for your feline friends to stay cozy.",
+    "image": "https://i.postimg.cc/9MghbqzX/cat-sweater.jpg",
+    "category": "Clothing"
+  },
+  {
+    "serviceId": 8,
+    "serviceName": "Pet Cabin Heater Maintenance",
+    "providerName": "FurHaven Services",
+    "providerEmail": "service@furhaven.com",
+    "price": 35,
+    "rating": 4.8,
+    "slotsAvailable": 2,
+    "description": "Professional inspection and maintenance of pet cabin heaters for winter safety.",
+    "image": "https://i.postimg.cc/1XCPm3Yf/pet-heater.jpg",
+    "category": "Comfort"
+  }
+]
