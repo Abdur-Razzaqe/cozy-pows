@@ -2,7 +2,10 @@ import React, { useContext, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
 import { AuthContext } from "../provider/AuthProvider";
 import toast from "react-hot-toast";
-import { AiOutlineEye, AiOutlineEyeInvisible } from "react-icons/ai";
+
+import { FaEye } from "react-icons/fa";
+import { IoEye, IoEyeOff } from "react-icons/io5";
+import { FaE } from "react-icons/fa6";
 
 const Login = () => {
   const { loginUser, googleLogin, resetPassword } = useContext(AuthContext);
@@ -10,7 +13,7 @@ const Login = () => {
   const location = useLocation();
   const from = location.state?.from?.pathname || "/";
   const [email, setEmail] = useState("");
-  const [showPassword, setShowPassword] = useState(false);
+  const [show, setShow] = useState(false);
 
   const handleLogin = (e) => {
     e.preventDefault();
@@ -74,36 +77,36 @@ const Login = () => {
         <form onSubmit={handleLogin} className="card-body">
           <fieldset className="fieldset space-y-2">
             {/* Email  */}
-            <label className="label">Email</label>
-            <input
-              name="email"
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="input"
-              placeholder="Email"
-              required
-            />
+            <div>
+              <label className="label">Email</label>
+              <input
+                name="email"
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="input w-full"
+                placeholder="Email"
+                required
+              />
+            </div>
 
             {/* Password  */}
-            <label className="label">Password</label>
-            <input
-              name="password"
-              type="password"
-              className="input"
-              placeholder="Password"
-              required
-            />
-            <span
-              onClick={() => setShowPassword(!showPassword)}
-              className="absolute right-10 top-52 cursor-pointer text-gray-600"
-            >
-              {showPassword ? (
-                <AiOutlineEyeInvisible size={20} />
-              ) : (
-                <AiOutlineEye size={20} />
-              )}
-            </span>
+            <div className="relative">
+              <label className="label">Password</label>
+              <input
+                name="password"
+                type={show ? "text" : "password"}
+                className="input w-full"
+                placeholder="Password"
+                required
+              />
+              <span
+                onClick={() => setShow(!show)}
+                className="absolute right-2 top-7 cursor-pointer z-50"
+              >
+                {show ? <FaEye size={24} /> : <IoEye size={24} />}
+              </span>
+            </div>
             <div>
               <button
                 type="button"

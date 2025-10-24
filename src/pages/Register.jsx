@@ -3,12 +3,14 @@ import { Link, useNavigate } from "react-router";
 import { AuthContext } from "../provider/AuthProvider";
 import toast from "react-hot-toast";
 import { FcGoogle } from "react-icons/fc";
+import { FaEye } from "react-icons/fa";
+import { IoEye } from "react-icons/io5";
 
 const Register = () => {
   const { createUser, googleLogin, updateUserProfile } =
     useContext(AuthContext);
   const navigate = useNavigate();
-  const [showPassword, setShowPassword] = useState(false);
+  const [show, setShow] = useState(false);
 
   const handleRegister = (e) => {
     e.preventDefault();
@@ -45,11 +47,19 @@ const Register = () => {
             navigate("/");
           })
           .catch((error) => {
-            toast.error(error.message);
+            console.error(error.code);
+            toast.error("Profile update failed.");
           });
       })
       .catch((error) => {
-        toast.error(error.message);
+        console.error(error.code);
+        if (error.code === "auth/email-already-in-use") {
+          toast.error("User already exists! Please login instead.");
+        } else if (error.code === "auth/invalid-email") {
+          toast.error("Invalid email format.");
+        } else {
+          toast.error("Registration failed. Try again later.");
+        }
       });
   };
 
@@ -68,7 +78,7 @@ const Register = () => {
     <div>
       {" "}
       <div className="flex justify-center items-center min-h-screen">
-        <div className="card bg-base-100 w-full max-w-sm shrink-0 shadow-2xl py-5">
+        <div className="card bg-base-100 w-full max-w-sm shadow-2xl py-5">
           <h2 className="font-semibold text-2xl text-center">
             Register your account
           </h2>
@@ -79,7 +89,7 @@ const Register = () => {
               <input
                 name="name"
                 type="Text"
-                className="input"
+                className="input w-full"
                 placeholder="Name"
                 required
               />
@@ -88,7 +98,7 @@ const Register = () => {
               <input
                 name="photo"
                 type="text"
-                className="input"
+                className="input w-full"
                 placeholder=" Profile photo URL"
                 required
               />
@@ -98,27 +108,29 @@ const Register = () => {
               <input
                 name="email"
                 type="email"
-                className="input"
+                className="input w-full"
                 placeholder="Email"
                 required
               />
 
               {/* Password */}
-              <label className="label">Password</label>
-              <input
-                name="password"
-                type="password"
-                className="input"
-                placeholder="Password"
-                required
-              />
-              <button
-                type="button"
-                onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-1/2 translate-y-1/2 text-gray-500"
-              >
-                {showPassword ? "Hide" : "Show"}
-              </button>
+              <span className="relative">
+                {" "}
+                <label className="label">Password</label>
+                <input
+                  name="password"
+                  type={show ? "text" : "password"}
+                  className="input w-full"
+                  placeholder="Password"
+                  required
+                />
+                <span
+                  onClick={() => setShow(!show)}
+                  className="absolute right-4 top-7 cursor-pointer z-50"
+                >
+                  {show ? <FaEye size={24} /> : <IoEye size={24} />}
+                </span>
+              </span>
               <button type="submit" className="btn btn-neutral mt-4 w-full">
                 Register
               </button>
