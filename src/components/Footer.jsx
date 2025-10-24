@@ -17,15 +17,19 @@ const Footer = () => {
     <footer className=" bg-gradient-to-b from-blue-50 to-white text-gray-700 mt-16 border-t">
       <div className="container mx-auto grid grid-cols-1 md:grid-cols-3 gap-10 px-4 py-6 ">
         <div data-aos="fade-right">
-          <h3 className="text-2xl font-bold text-blue-800 mb-4">Contact Us</h3>
-          <p className="flex items-center gap-2 mt-2">
+          <h3 className="text-2xl text-center md:text-left font-bold text-blue-800 mb-4">
+            Contact Us
+          </h3>
+          <p className="flex items-center justify-center md:justify-start gap-2 mt-2">
             <FaEnvelope className="text-blue-600" />
             Email: info@cozypaws.com
           </p>
-          <p className="flex items-center gap-2 mt-2">
+          <p className="flex items-center justify-center md:justify-start gap-2 mt-2">
             <FaPhone className="text-blue-600" /> Phone: +8800 123 4567 890
           </p>
-          <p>Address: 123 Cozy Street, Pet City, Bangladesh.</p>
+          <p className="flex items-center justify-center md:justify-start gap-2 mt-2">
+            Address: 123 Cozy Street, Pet City, Bangladesh.
+          </p>
         </div>
 
         <div className="text-center" data-aos="fade-up">
@@ -57,7 +61,7 @@ const Footer = () => {
             Stay connected with our cozy community !
           </p>
         </div>
-        <div className="text-right" data-aos="fade-left">
+        <div className="text-center md:text-right" data-aos="fade-left">
           <h3 className="text-2xl font-bold text-blue-800 mb-4">Legal</h3>
           <ul>
             <li>

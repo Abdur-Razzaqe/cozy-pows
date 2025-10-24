@@ -13,7 +13,7 @@ const ServiceCard = ({ service }) => {
         </h2>
         <p className="text-blue-600 font-medium">{category}</p>
         <div className="flex justify-between items-center mt-3">
-          <p className="text-gray-700 font-bold">{price}</p>
+          <p className="text-gray-700 font-bold">$ {price}</p>
           <div className="flex items-center text-yellow-500">
             <FaStar className="mr-1" />
             {rating}
