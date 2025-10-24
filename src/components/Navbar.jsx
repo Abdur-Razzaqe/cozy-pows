@@ -1,7 +1,21 @@
-import React from "react";
+import React, { useContext } from "react";
 import { Link, NavLink } from "react-router";
+import { AuthContext } from "../provider/AuthProvider";
+import toast from "react-hot-toast";
 
 const Navbar = () => {
+  const { user, logOut } = useContext(AuthContext);
+
+  const handleLogout = () => {
+    logOut()
+      .then(() => {
+        toast.success("You logout successfully!");
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  };
+
   return (
     <div className="navbar bg-base-100 py-2 w-11/12 mx-auto">
       <div className="navbar-start">
@@ -121,11 +135,35 @@ const Navbar = () => {
           </li>
         </ul>
       </div>
+
       <div className="navbar-end">
-        <Link to="" className="btn btn-active ">
-          {" "}
-          Login
-        </Link>
+        {user ? (
+          <div className="flex items-center gap-2">
+            {user.photoURL ? (
+              <img
+                src={user.photoURL}
+                alt="User"
+                className="rounded-full w-8 h-8 border border-gray-300"
+              />
+            ) : (
+              <div className="rounded-full w-8 h-8 border border-gray-300 flex justify-center items-center text-sm font-semibold">
+                {user.displayName ? user.displayName.charAt(0) : "U"}
+              </div>
+            )}
+
+            <span className="font-medium text-gray-700 hidden sm:block">
+              {user.displayName || "User"}
+            </span>
+            <button onClick={handleLogout} className="btn btn-sm btn-outline">
+              Logout
+            </button>
+          </div>
+        ) : (
+          <Link to="/auth/login" className="btn btn-active ">
+            {" "}
+            Login
+          </Link>
+        )}
       </div>
     </div>
   );

@@ -8,7 +8,7 @@ const MainLayout = () => {
     <div className="min-h-screen flex flex-col justify-between bg-white">
       <Navbar></Navbar>
 
-      <main className="">
+      <main className=" min-h-[70vh]">
         <Outlet></Outlet>
       </main>
 

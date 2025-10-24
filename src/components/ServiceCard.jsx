@@ -20,7 +20,7 @@ const ServiceCard = ({ service }) => {
           </div>
         </div>
         <Link to={`/service/${serviceId}`}>
-          <button className="mt-4 w-full bg-blue-600 text-white py-2 rounded-xl hover:bg-blue-700 transition-colors">
+          <button className="mt-4 w-full bg-blue-600 text-white py-2 rounded-xl hover:bg-blue-700 transition-colors cursor-pointer">
             View Details
           </button>
         </Link>
