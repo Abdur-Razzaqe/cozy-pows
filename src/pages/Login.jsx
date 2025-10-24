@@ -77,7 +77,7 @@ const Login = () => {
       .then((result) => {
         console.log(result.user);
         toast.success(`Welcome ${result.user.displayName || "user"} !`);
-        Navigate(from, { replace: true });
+        navigate(from, { replace: true });
       })
       .catch((error) => toast.error(error.message));
   };

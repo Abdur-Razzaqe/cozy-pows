@@ -2,6 +2,9 @@ import React, { useContext } from "react";
 import { Link, NavLink } from "react-router";
 import { AuthContext } from "../provider/AuthProvider";
 import toast from "react-hot-toast";
+import logo from "../assets/logo.jpg";
+import { RxAvatar } from "react-icons/rx";
+import { FaStar } from "react-icons/fa";
 
 const Navbar = () => {
   const { user, logOut } = useContext(AuthContext);
@@ -9,7 +12,7 @@ const Navbar = () => {
   const handleLogout = () => {
     logOut()
       .then(() => {
-        toast.success("You logout successfully!");
+        toast.success("You have logged out successfully!");
       })
       .catch((error) => {
         console.log(error);
@@ -84,8 +87,8 @@ const Navbar = () => {
             </li>
           </ul>
         </div>
-        <Link to="/" className="btn btn-ghost text-xl">
-          {/* <img className="w-8 h-8" src="" alt="" /> */}
+        <Link to="/" className="flex items-center  text-xl">
+          <img className="w-16 h-16" src={logo} alt="" />
           <span className="font-bold">CozyPaws</span>
         </Link>
       </div>
@@ -139,27 +142,35 @@ const Navbar = () => {
       <div className="navbar-end">
         {user ? (
           <div className="flex items-center gap-2">
-            {user.photoURL ? (
-              <img
-                src={user.photoURL}
-                alt="User"
-                className="rounded-full w-8 h-8 border border-gray-300"
-              />
-            ) : (
-              <div className="rounded-full w-8 h-8 border border-gray-300 flex justify-center items-center text-sm font-semibold">
-                {user.displayName ? user.displayName.charAt(0) : "U"}
-              </div>
-            )}
+            <div className="relative group cursor-pointer">
+              {user.photoURL ? (
+                <img
+                  src={user.photoURL || <FaStar />}
+                  alt="User"
+                  className="rounded-full w-8 h-8 border border-gray-300"
+                />
+              ) : (
+                <div className="rounded-full w-8 h-8 border border-gray-300 flex justify-center items-center text-sm font-semibold">
+                  {user.displayName
+                    ? user.displayName.charAt(0).toUpperCase()
+                    : "U"}
+                </div>
+              )}
 
-            <span className="font-medium text-gray-700 hidden sm:block">
-              {user.displayName || "User"}
-            </span>
-            <button onClick={handleLogout} className="btn btn-sm btn-outline">
+              <span className="absolute bottom-[-35px] left-1/2 -translate-x-1/2 bg-gray-800 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition duration-300 whitespace-nowrap">
+                {user.displayName || "User"}
+              </span>
+            </div>
+
+            <button
+              onClick={handleLogout}
+              className="btn px-4 py-2 text-lg btn-outline"
+            >
               Logout
             </button>
           </div>
         ) : (
-          <Link to="/auth/login" className="btn btn-active ">
+          <Link to="/auth/login" className="btn px-4 py-2 text-lg btn-outline">
             {" "}
             Login
           </Link>
