@@ -33,7 +33,11 @@ const Register = () => {
 
     createUser(email, password)
       .then((result) => {
-        const user = result.user;
+        const user = result?.user;
+        if (!user) {
+          toast.error("User creation failed");
+          return;
+        }
 
         updateUserProfile(name, photo)
           .then(() => {

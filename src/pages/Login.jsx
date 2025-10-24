@@ -2,6 +2,7 @@ import React, { useContext, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
 import { AuthContext } from "../provider/AuthProvider";
 import toast from "react-hot-toast";
+import { AiOutlineEye, AiOutlineEyeInvisible } from "react-icons/ai";
 
 const Login = () => {
   const { loginUser, googleLogin, resetPassword } = useContext(AuthContext);
@@ -9,6 +10,7 @@ const Login = () => {
   const location = useLocation();
   const from = location.state?.from?.pathname || "/";
   const [email, setEmail] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
 
   const handleLogin = (e) => {
     e.preventDefault();
@@ -19,11 +21,27 @@ const Login = () => {
     loginUser(email, password)
       .then((result) => {
         console.log(result.user);
-        toast.success("Login successful!");
+        toast.success(`Welcome back, ${result.user.displayName || "User"}!`);
         navigate(from, { replace: true });
       })
       .catch((error) => {
-        toast.error(error.message);
+        console.log(error.code);
+        switch (error.code) {
+          case "auth/invalid-email":
+            toast.error("Invalid email address.");
+            break;
+          case "auth/user-not-found":
+            toast.error("No user found with this email.");
+            break;
+          case "auth/wrong-password":
+            toast.error("Wrong password! Please try again.");
+            break;
+          case "auth/too-many-requests":
+            toast.error("Too many failed attempts. Try again later");
+            break;
+          default:
+            toast.error("Login failed. Please check your credentials");
+        }
       });
   };
 
@@ -76,6 +94,16 @@ const Login = () => {
               placeholder="Password"
               required
             />
+            <span
+              onClick={() => setShowPassword(!showPassword)}
+              className="absolute right-10 top-52 cursor-pointer text-gray-600"
+            >
+              {showPassword ? (
+                <AiOutlineEyeInvisible size={20} />
+              ) : (
+                <AiOutlineEye size={20} />
+              )}
+            </span>
             <div>
               <button
                 type="button"
