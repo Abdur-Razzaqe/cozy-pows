@@ -18,10 +18,12 @@ const auth = getAuth(app);
 const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
+  console.log(user, loading);
 
   const googleProvider = new GoogleAuthProvider();
   const createUser = (email, password) => {
     setLoading(true);
+
     return createUserWithEmailAndPassword(auth, email, password);
   };
 
@@ -34,7 +36,6 @@ const AuthProvider = ({ children }) => {
     return signInWithPopup(auth, googleProvider);
   };
   const logOut = () => {
-    setLoading(true);
     return signOut(auth);
   };
   const updateUserProfile = (name, photo) => {
@@ -63,13 +64,10 @@ const AuthProvider = ({ children }) => {
     logOut,
     updateUserProfile,
     resetPassword,
+    setLoading,
   };
 
-  return (
-    <AuthContext.Provider value={authData}>
-      {!loading && children}
-    </AuthContext.Provider>
-  );
+  return <AuthContext value={authData}>{children}</AuthContext>;
 };
 
 export default AuthProvider;

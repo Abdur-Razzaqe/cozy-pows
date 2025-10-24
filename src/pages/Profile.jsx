@@ -49,7 +49,7 @@ const Profile = () => {
           <div className="mt-4 flex gap-3">
             <button
               onClick={() => setEditing(!editing)}
-              className="btn-primary btn-sm"
+              className="btn btn-primary btn-active"
             >
               {editing ? "cancel" : "Update Profile"}
             </button>
@@ -95,7 +95,7 @@ const Profile = () => {
                     setName(user?.displayName || "");
                     setPhoto(user?.photoURL || "");
                   }}
-                  className="btn btn-ghost cursor-pointer"
+                  className="btn btn-active cursor-pointer"
                 >
                   Cancel
                 </button>

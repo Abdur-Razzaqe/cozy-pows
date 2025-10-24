@@ -1,11 +1,10 @@
 import React, { useContext, useState } from "react";
-import { Link, useLocation, useNavigate } from "react-router";
+import { Link, Navigate, useLocation, useNavigate } from "react-router";
 import { AuthContext } from "../provider/AuthProvider";
 import toast from "react-hot-toast";
 
 import { FaEye } from "react-icons/fa";
-import { IoEye, IoEyeOff } from "react-icons/io5";
-import { FaE } from "react-icons/fa6";
+import { IoEye } from "react-icons/io5";
 
 const Login = () => {
   const { loginUser, googleLogin, resetPassword } = useContext(AuthContext);
@@ -20,15 +19,40 @@ const Login = () => {
     const form = e.target;
     const email = form.email.value;
     const password = form.password.value;
+    if (!/(?=.*[A-Z])/.test(password)) {
+      toast.error("password must contain at least one uppercase letter!");
+      return;
+    }
+    if (!/(?=.*[a-z])/.test(password)) {
+      toast.error("password must contain at least one lowercase letter!");
+      return;
+    }
+    if (password.length < 6) {
+      toast.error("password must be at least 6 characters!");
+      return;
+    }
+
+    if (!email || !password) {
+      toast.error("Please fil out all fields !");
+      return;
+    }
+    if (!password) {
+      toast.error("Please enter your password");
+      return;
+    }
+    if (password.length < 6) {
+      toast.error("Password must be at least 6 characters.");
+      return;
+    }
 
     loginUser(email, password)
       .then((result) => {
-        console.log(result.user);
+        // console.log(result.user);
         toast.success(`Welcome back, ${result.user.displayName || "User"}!`);
-        navigate(from, { replace: true });
+        navigate("/", { replace: true });
       })
       .catch((error) => {
-        console.log(error.code);
+        console.log("Firebase error", error.code);
         switch (error.code) {
           case "auth/invalid-email":
             toast.error("Invalid email address.");
@@ -53,7 +77,7 @@ const Login = () => {
       .then((result) => {
         console.log(result.user);
         toast.success(`Welcome ${result.user.displayName || "user"} !`);
-        navigate(from, { replace: true });
+        Navigate(from, { replace: true });
       })
       .catch((error) => toast.error(error.message));
   };

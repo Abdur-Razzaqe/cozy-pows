@@ -2,6 +2,8 @@ import React, { useContext, useEffect, useState } from "react";
 import { AuthContext } from "../provider/AuthProvider";
 import { useLocation } from "react-router";
 import toast from "react-hot-toast";
+import Navbar from "../components/Navbar";
+import Footer from "../components/Footer";
 
 const ForgetPassword = () => {
   const { resetPassword } = useContext(AuthContext);
@@ -24,7 +26,7 @@ const ForgetPassword = () => {
       setSending(true);
       await resetPassword(email);
       toast.success("Password reset email sent. Redirecting to Email....");
-      window.open("http://mail.ggogle.com", "_blank");
+      window.open("http://mail.google.com", "_blank");
     } catch (err) {
       console.error(err);
       toast.error(err?.message || "Failed to send reset email");
@@ -34,7 +36,10 @@ const ForgetPassword = () => {
   };
 
   return (
-    <div className="flex justify-center items-center min-h-screen bg-gray-50">
+    <div
+      className="flex justify-center 
+    items-center min-h-screen bg-gray-50"
+    >
       <div className="card w-full max-w-md p-6">
         <h2 className="text-2xl font-bold mb-4">Reset Your Password</h2>
 
@@ -49,12 +54,16 @@ const ForgetPassword = () => {
             required
           />
           <div className="flex gap-3">
-            <button type="submit" className="btn-primary" disabled={sending}>
+            <button
+              type="submit"
+              className="btn-active hover:cursor-pointer btn"
+              disabled={sending}
+            >
               {sending ? "Sending..." : "Send Reset Email"}
             </button>
             <button
               type="button"
-              className="btn btn-ghost"
+              className="btn btn-active"
               onClick={() => {
                 setEmail(prefilledEmail);
               }}

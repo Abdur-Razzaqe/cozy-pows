@@ -1,10 +1,10 @@
 import React, { useContext, useState } from "react";
-import { Link, useNavigate } from "react-router";
 import { AuthContext } from "../provider/AuthProvider";
 import toast from "react-hot-toast";
 import { FcGoogle } from "react-icons/fc";
 import { FaEye } from "react-icons/fa";
 import { IoEye } from "react-icons/io5";
+import { Link, useNavigate } from "react-router";
 
 const Register = () => {
   const { createUser, googleLogin, updateUserProfile } =
@@ -29,7 +29,7 @@ const Register = () => {
       return;
     }
     if (password.length < 6) {
-      toast.error("password must be at least 6 characters!");
+      toast.error("password must be at least 6 characters! weak password");
       return;
     }
 
@@ -52,13 +52,20 @@ const Register = () => {
           });
       })
       .catch((error) => {
-        console.error(error.code);
-        if (error.code === "auth/email-already-in-use") {
-          toast.error("User already exists! Please login instead.");
-        } else if (error.code === "auth/invalid-email") {
-          toast.error("Invalid email format.");
-        } else {
-          toast.error("Registration failed. Try again later.");
+        console.error("Firebase error", error.code);
+        switch (error.code) {
+          case "auth/invalid-email":
+            toast.error("Invalid email address.");
+            break;
+          case "auth/email-already-in-use":
+            toast.error("User already exists! Please login instead.");
+            break;
+          case "auth/weak-password":
+            toast.error(" password is too weak!.");
+
+            break;
+          default:
+            toast.error("Register failed. Please try again later");
         }
       });
   };
