@@ -21,13 +21,13 @@ const Hero = () => {
     },
   ];
   return (
-    <section>
+    <section className="w-11/12 mx-auto mb-5">
       <Swiper
         modules={[Autoplay, Pagination]}
         autoplay={{ delay: 3000 }}
         pagination={{ clickable: true }}
         loop={true}
-        className="h-[400px] md:h-[500px] rounded-b-2xl overflow-hidden"
+        className="h-[300px] md:h-[500px] rounded-b-2xl overflow-hidden"
       >
         {slides.map((slide, index) => (
           <SwiperSlide key={index}>

@@ -3,8 +3,7 @@ import { Link, NavLink } from "react-router";
 import { AuthContext } from "../provider/AuthProvider";
 import toast from "react-hot-toast";
 import logo from "../assets/logo.jpg";
-import { RxAvatar } from "react-icons/rx";
-import { FaStar } from "react-icons/fa";
+import icon from "../assets/icon.jpg";
 
 const Navbar = () => {
   const { user, logOut } = useContext(AuthContext);
@@ -20,7 +19,7 @@ const Navbar = () => {
   };
 
   return (
-    <div className="navbar bg-base-100 py-2 w-11/12 mx-auto">
+    <div className="navbar bg-base-100 py-2 w-11/12 mx-auto  md:px-20">
       <div className="navbar-start">
         <div className="dropdown">
           <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
@@ -145,7 +144,7 @@ const Navbar = () => {
             <div className="relative group cursor-pointer">
               {user.photoURL ? (
                 <img
-                  src={user.photoURL || <FaStar />}
+                  src={user.photoURL || <img src={icon} />}
                   alt="User"
                   className="rounded-full w-8 h-8 border border-gray-300"
                 />

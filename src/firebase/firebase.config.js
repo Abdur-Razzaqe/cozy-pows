@@ -5,12 +5,12 @@ import { initializeApp } from "firebase/app";
 
 // Your web app's Firebase configuration
 const firebaseConfig = {
-  apiKey: "AIzaSyBsEtJ-ojPlOg5-RbuX2Hgry3uj7ijctKI",
-  authDomain: "cozy-paws-5c87e.firebaseapp.com",
-  projectId: "cozy-paws-5c87e",
-  storageBucket: "cozy-paws-5c87e.firebasestorage.app",
-  messagingSenderId: "165785384829",
-  appId: "1:165785384829:web:577b92c41f2181ece3be14",
+  apiKey: import.meta.env.VITE_apiKey,
+  authDomain: import.meta.env.VITE_authDomain,
+  projectId: import.meta.env.VITE_projectId,
+  storageBucket: import.meta.env.VITE_storageBucket,
+  messagingSenderId: import.meta.env.VITE_messagingSenderId,
+  appId: import.meta.env.VITE_appId,
 };
 
 // Initialize Firebase
