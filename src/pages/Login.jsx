@@ -106,7 +106,7 @@ const Login = () => {
             <fieldset className="fieldset space-y-2">
               {/* Email  */}
               <div>
-                <label className="label">Email</label>
+                <label className="label text-sm font-semibold">Email</label>
                 <input
                   name="email"
                   type="email"
@@ -120,7 +120,7 @@ const Login = () => {
 
               {/* Password  */}
               <div className="relative">
-                <label className="label">Password</label>
+                <label className="label text-sm font-semibold">Password</label>
                 <input
                   name="password"
                   type={show ? "text" : "password"}
@@ -143,7 +143,7 @@ const Login = () => {
                       handleForgetPassword
                     )
                   }
-                  className="link link-hover"
+                  className="link link-hover text-sm font-semibold"
                 >
                   Forgot password?
                 </button>

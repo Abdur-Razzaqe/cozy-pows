@@ -148,7 +148,7 @@ const Navbar = () => {
                     src={user.photoURL}
                     alt="User"
                     onError={(e) => (e.target.src = icon)}
-                    className="rounded-full w-9 h-9 border border-gray-300 object-cover"
+                    className="rounded-full w-8 h-8 border border-gray-300 object-cover"
                   />
                 ) : (
                   <div className="rounded-full w-8 h-8 border border-gray-300 flex justify-center items-center text-sm font-semibold">

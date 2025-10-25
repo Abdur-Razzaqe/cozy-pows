@@ -27,7 +27,7 @@ const Home = () => {
           <Loading />
         ) : (
           <>
-            <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+            <div className="container mx-auto grid gap-8 md:grid-cols-2 lg:grid-cols-3">
               {limitedServices.map((service) => (
                 <ServiceCard key={service.serviceId} service={service} />
               ))}

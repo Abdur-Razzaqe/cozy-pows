@@ -9,11 +9,15 @@ import PrivateRoute from "../provider/PrivateRoute";
 import Profile from "../pages/Profile";
 import ForgetPassword from "../pages/ForgetPassword";
 import AuthLayout from "../layout/AuthLayout";
+import ErrorPage from "../pages/ErrorPage";
+import Loading from "../pages/Loading";
 
 const router = createBrowserRouter([
   {
     path: "/",
-    element: <MainLayout></MainLayout>,
+    element: <MainLayout />,
+    errorElement: <ErrorPage />,
+    hydrateFallbackElement: <Loading />,
     children: [
       {
         path: "",
@@ -22,6 +26,7 @@ const router = createBrowserRouter([
       {
         path: "/services",
         element: <Services />,
+        loader: () => "/services.json",
       },
       {
         path: "/service/:id",
@@ -61,7 +66,7 @@ const router = createBrowserRouter([
 
   {
     path: "/*",
-    element: <h2>Error 404</h2>,
+    element: <ErrorPage />,
   },
 ]);
 

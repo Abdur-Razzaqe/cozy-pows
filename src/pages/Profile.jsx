@@ -12,7 +12,7 @@ const Profile = () => {
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
-    setName(user?.user?.displayName || "");
+    setName(user?.displayName || "");
     setPhoto(user?.photoURL || "");
   }, [user]);
 
@@ -42,11 +42,20 @@ const Profile = () => {
         <div className="bg-white dark:bg-gray-800 rounded-3xl shadow-lg p-8 ">
           <div className="flex-shrink-0">
             <h2 className="text-2xl font-bold mb-4">My Profile</h2>
-            <img
-              src={user?.photoURL || "/default-avatar.png"}
-              alt={user?.displayName || "User Avatar"}
-              className="w-36 h-36 md:w-44 md:h-44  rounded-full object-cover border-4 border-blue-50 mb-3"
-            />
+            {user?.photoURL ? (
+              <img
+                src={user?.photoURL}
+                alt={user?.displayName || "User Avatar"}
+                onError={(e) => (e.target.src = "/default-avatar.png")}
+                className="w-36 h-36 md:w-44 md:h-44  rounded-full object-cover border-4 border-blue-50 mb-3"
+              />
+            ) : (
+              <div className="w-36 h-36 md:w-44 md:h-44  rounded-full flex items-center justify-center border-4 border-blue-50 mb-3 bg-gray-400 text-white text-4xl font-bold">
+                {user?.displayName
+                  ? user.displayName.charAt(0).toUpperCase()
+                  : "U"}
+              </div>
+            )}
           </div>
           <div className="flex-1 text-center md:text-left">
             <h2 className="text-3xl font-bold text-gray-800 dark:text-gray-100 ">
@@ -89,7 +98,6 @@ const Profile = () => {
                       value={photo}
                       onChange={(e) => setPhoto(e.target.value)}
                       className="input input-border w-full bg-white dark:bg-gray-600 text-gray-900 dark:text-gray-100"
-                      required
                     />
                   </div>
                   <div className="md:col-span-2 flex gap-4 justify-center md:justify-start mt-4">

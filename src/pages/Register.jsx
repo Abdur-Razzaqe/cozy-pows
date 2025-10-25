@@ -94,7 +94,7 @@ const Register = () => {
           <form onSubmit={handleRegister} className="card-body">
             <fieldset className="fieldset">
               {/* Name  */}
-              <label className="label">Name</label>
+              <label className="label text-sm font-semibold ">Name</label>
               <input
                 name="name"
                 type="Text"
@@ -103,17 +103,16 @@ const Register = () => {
                 required
               />
               {/* Photo URL  */}
-              <label className="label">Photo URL</label>
+              <label className=" label text-sm font-semibold">Photo URL</label>
               <input
                 name="photo"
                 type="text"
                 className="input w-full"
                 placeholder=" Profile photo URL"
-                required
               />
 
               {/* Email  */}
-              <label className="label">Email</label>
+              <label className="label text-sm font-semibold">Email</label>
               <input
                 name="email"
                 type="email"
@@ -125,7 +124,7 @@ const Register = () => {
               {/* Password */}
               <span className="relative">
                 {" "}
-                <label className="label">Password</label>
+                <label className="label text-sm font-semibold">Password</label>
                 <input
                   name="password"
                   type={show ? "text" : "password"}
