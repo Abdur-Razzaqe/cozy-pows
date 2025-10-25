@@ -165,7 +165,7 @@ const Navbar = () => {
 
               <button
                 onClick={handleLogout}
-                className="w-full sm:w-auto px-5  py-2  font-semibold text-white rounded-lg bg-blue-500 shadow-md hover:shadow-lg hover:bg-blue-600 transition-colors duration-200  text-center cursor-pointer "
+                className=" px-5  py-2  font-semibold text-white rounded-lg bg-blue-500 shadow-md hover:shadow-lg hover:bg-blue-600 transition-colors duration-200  text-center cursor-pointer "
               >
                 Logout
               </button>
@@ -173,7 +173,7 @@ const Navbar = () => {
           ) : (
             <Link
               to="/auth/login"
-              className="px-5 py-2 text-sm sm:text-base font-semibold text-white hover:bg-blue-600 rounded-lg bg-blue-500 transition-colors duration-200 w-full sm:w-auto cursor-pointer text-center "
+              className="px-5 py-2 text-sm sm:text-base font-semibold text-white hover:bg-blue-600 rounded-lg bg-blue-500 transition-colors duration-200 cursor-pointer text-center "
             >
               Login
             </Link>

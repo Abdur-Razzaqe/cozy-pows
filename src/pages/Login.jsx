@@ -49,12 +49,11 @@ const Login = () => {
 
     loginUser(email, password)
       .then((result) => {
-        // console.log(result.user);
-        toast.success(`Welcome back, ${result.user.displayName || "User"}!`);
+        toast.success(`Welcome back ${result.user.displayName || "User"}!`);
         navigate("/", { replace: true });
       })
       .catch((error) => {
-        console.log("Firebase error", error.code);
+        // console.log("Firebase error", error.code);
         switch (error.code) {
           case "auth/invalid-email":
             toast.error("Invalid email address.");
@@ -150,14 +149,14 @@ const Login = () => {
               </div>
               <button
                 type="submit"
-                className="btn btn-outline  mt-4 text-blue-400"
+                className="btn btn-outline  mt-4 text-white bg-blue-500 hover:bg-blue-600"
               >
                 Login
               </button>
               <div className="divider text-gray-400"> OR</div>
               <button
                 onClick={handleGoogleLogin}
-                className="btn btn-outline text-blue-400 "
+                className="btn btn-outline text-white bg-blue-500 hover:bg-blue-600 "
               >
                 <FcGoogle />
                 Sign in with Google

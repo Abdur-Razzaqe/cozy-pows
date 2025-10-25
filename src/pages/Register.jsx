@@ -141,7 +141,7 @@ const Register = () => {
               </span>
               <button
                 type="submit"
-                className="btn btn-outline  mt-4 text-blue-400"
+                className="btn btn-outline  mt-4 text-white bg-blue-500 hover:bg-blue-600"
               >
                 Register
               </button>
@@ -150,13 +150,13 @@ const Register = () => {
           <div className="divider text-gray-400"> OR</div>
           <button
             onClick={handleGoogleRegister}
-            className="btn btn-outline w-[85%] mx-auto flex items-center justify-center gap-2 text-blue-400 hover:bg-blue-50"
+            className="btn btn-outline w-[85%] mx-auto flex items-center justify-center gap-2 text-white bg-blue-500 hover:bg-blue-600"
           >
             {" "}
             <FcGoogle size={22} />
             Sign up with Google
           </button>
-          <p className="font-semibold text-center">
+          <p className="font-semibold text-center py-2">
             Already have an Account ?{" "}
             <Link to="/auth/login" className="text-secondary">
               Login

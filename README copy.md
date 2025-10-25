@@ -4,7 +4,7 @@ A modern, responsive React web application for pet owners to explore winter care
 Purpose:
 The purpose of this project is to help pet owners easily find and book winter care services for their pets including grooming, coat fitting, and paw treatments ensuring comfort and safety during the cold season.
 
-Live URL:
+Live URL: https://cozypaws-winter-pet-care.netlify.app/
 
 Key features:
 

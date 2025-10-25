@@ -26,7 +26,7 @@ const router = createBrowserRouter([
       {
         path: "/services",
         element: <Services />,
-        loader: () => "/services.json",
+        loader: () => fetch("/services.json"),
       },
       {
         path: "/service/:id",
