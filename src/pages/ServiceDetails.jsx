@@ -64,7 +64,7 @@ const ServiceDetails = () => {
       </div>
 
       <div className="mt-10 bg-blue-50 rounded-2xl p-8 shadow-md">
-        <h3 className="text-2xl font-semibold mb-4 text-gray-800 ">
+        <h3 className="text-2xl font-semibold mb-4 text-gray-800 text-center underline ">
           Book This Service
         </h3>
         <form

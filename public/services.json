@@ -94,5 +94,17 @@
     "description": "Professional inspection and maintenance of pet cabin heaters for winter safety.",
     "image": "https://i.ibb.co.com/zWq2NZkj/close-up-easter-bunny.jpg",
     "category": "Comfort"
+  },
+  {
+    "serviceId": 9,
+    "serviceName": "Snow Walk & Playtime",
+    "providerName": "Cozy Paws Winter Pet Center",
+    "providerEmail": "walks@cozypaws.com",
+    "price": 20,
+    "rating": 4.6,
+    "slotsAvailable": 10,
+    "description": "Fun winter walks and supervised snow play sessions for your furry friend’s happiness and exercise.",
+    "image": "https://i.ibb.co.com/HTvzFnhX/charming-little-boy-holds-leash-akita-inu-dog-sitting-bench-park.jpg",
+    "category": "Exercise"
   }
 ]

@@ -5,6 +5,8 @@ import { FcGoogle } from "react-icons/fc";
 import { FaEye } from "react-icons/fa";
 import { IoEye } from "react-icons/io5";
 import { Link, useNavigate } from "react-router";
+import Navbar from "../components/Navbar";
+import Footer from "../components/Footer";
 
 const Register = () => {
   const { createUser, googleLogin, updateUserProfile } =
@@ -83,7 +85,7 @@ const Register = () => {
 
   return (
     <div>
-      {" "}
+      <Navbar />{" "}
       <div className="flex justify-center items-center min-h-screen">
         <div className="card bg-base-100 w-full max-w-sm shadow-2xl py-5">
           <h2 className="font-semibold text-2xl text-center">
@@ -138,7 +140,10 @@ const Register = () => {
                   {show ? <FaEye size={24} /> : <IoEye size={24} />}
                 </span>
               </span>
-              <button type="submit" className="btn btn-neutral mt-4 w-full">
+              <button
+                type="submit"
+                className="btn btn-outline  mt-4 text-blue-400"
+              >
                 Register
               </button>
             </fieldset>
@@ -146,7 +151,7 @@ const Register = () => {
           <div className="divider text-gray-400"> OR</div>
           <button
             onClick={handleGoogleRegister}
-            className="btn btn-outline w-[85%] mx-auto flex items-center justify-center gap-2 hover:bg-blue-50"
+            className="btn btn-outline w-[85%] mx-auto flex items-center justify-center gap-2 text-blue-400 hover:bg-blue-50"
           >
             {" "}
             <FcGoogle size={22} />
@@ -160,6 +165,7 @@ const Register = () => {
           </p>
         </div>
       </div>
+      <Footer />
     </div>
   );
 };

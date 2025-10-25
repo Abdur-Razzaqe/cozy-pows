@@ -14,8 +14,8 @@ const Footer = () => {
   }, []);
 
   return (
-    <footer className=" bg-gradient-to-b from-blue-50 to-white text-gray-700 mt-16 border-t">
-      <div className="container mx-auto grid grid-cols-1 md:grid-cols-3 gap-10 px-4 py-6 ">
+    <footer className=" bg-gradient-to-b from-blue-50 to-white text-gray-700 border-t">
+      <div className="container mx-auto grid grid-cols-1 md:grid-cols-3 gap-10 px-2 py-3 md:px-4 md:py-6 ">
         <div data-aos="fade-right">
           <h3 className="text-2xl text-center md:text-left font-bold text-blue-800 mb-4">
             Contact Us

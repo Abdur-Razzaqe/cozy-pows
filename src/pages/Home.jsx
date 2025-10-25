@@ -6,7 +6,7 @@ import ExpertVets from "../components/ExpertVets";
 
 const Home = () => {
   return (
-    <div className="w-11/12 mx-auto py-5">
+    <div className="w-11/12 mx-auto  md:p-4 py-5 ">
       <Hero></Hero>
       <Services></Services>
       <section className="max-w-6xl mx-auto px-4 mb-20 justify-center items-center">

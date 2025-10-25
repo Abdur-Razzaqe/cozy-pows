@@ -1,10 +1,12 @@
 import React, { useContext, useState } from "react";
-import { Link, Navigate, useLocation, useNavigate } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import { AuthContext } from "../provider/AuthProvider";
 import toast from "react-hot-toast";
-
 import { FaEye } from "react-icons/fa";
 import { IoEye } from "react-icons/io5";
+import Navbar from "../components/Navbar";
+import Footer from "../components/Footer";
+import { FcGoogle } from "react-icons/fc";
 
 const Login = () => {
   const { loginUser, googleLogin, resetPassword } = useContext(AuthContext);
@@ -93,72 +95,84 @@ const Login = () => {
   };
 
   return (
-    <div className="flex justify-center items-center min-h-screen bg-base-200">
-      <div className="card bg-base-100 w-full max-w-sm shadow-2xl py-5">
-        <h2 className="font-semibold text-2xl text-center">
-          Login to your account
-        </h2>
-        <form onSubmit={handleLogin} className="card-body">
-          <fieldset className="fieldset space-y-2">
-            {/* Email  */}
-            <div>
-              <label className="label">Email</label>
-              <input
-                name="email"
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="input w-full"
-                placeholder="Email"
-                required
-              />
-            </div>
+    <div>
+      <Navbar />
+      <div className="flex justify-center items-center min-h-screen bg-base-200">
+        <div className="card bg-base-100 w-full max-w-sm shadow-2xl py-5">
+          <h2 className="font-semibold text-2xl text-center">
+            Login to your account
+          </h2>
+          <form onSubmit={handleLogin} className="card-body">
+            <fieldset className="fieldset space-y-2">
+              {/* Email  */}
+              <div>
+                <label className="label">Email</label>
+                <input
+                  name="email"
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className="input w-full"
+                  placeholder="Email"
+                  required
+                />
+              </div>
 
-            {/* Password  */}
-            <div className="relative">
-              <label className="label">Password</label>
-              <input
-                name="password"
-                type={show ? "text" : "password"}
-                className="input w-full"
-                placeholder="Password"
-                required
-              />
-              <span
-                onClick={() => setShow(!show)}
-                className="absolute right-2 top-7 cursor-pointer z-50"
-              >
-                {show ? <FaEye size={24} /> : <IoEye size={24} />}
-              </span>
-            </div>
-            <div>
+              {/* Password  */}
+              <div className="relative">
+                <label className="label">Password</label>
+                <input
+                  name="password"
+                  type={show ? "text" : "password"}
+                  className="input w-full"
+                  placeholder="Password"
+                  required
+                />
+                <span
+                  onClick={() => setShow(!show)}
+                  className="absolute right-2 top-7 cursor-pointer z-50"
+                >
+                  {show ? <FaEye size={24} /> : <IoEye size={24} />}
+                </span>
+              </div>
+              <div>
+                <button
+                  type="button"
+                  onClick={() =>
+                    navigate("/forget-password", { state: { email } })(
+                      handleForgetPassword
+                    )
+                  }
+                  className="link link-hover"
+                >
+                  Forgot password?
+                </button>
+              </div>
               <button
-                type="button"
-                onClick={() =>
-                  navigate("/forget-password", { state: { email } })(
-                    handleForgetPassword
-                  )
-                }
-                className="link link-hover"
+                type="submit"
+                className="btn btn-outline  mt-4 text-blue-400"
               >
-                Forgot password?
+                Login
               </button>
-            </div>
-            <button type="submit" className="btn btn-neutral mt-4">
-              Login
-            </button>
-            <button onClick={handleGoogleLogin} className="btn btn-primary">
-              Sign in with Google
-            </button>
-            <p className="font-semibold text-center">
-              Don't have an Account ?{" "}
-              <Link to="/auth/register" className="text-secondary">
-                Register
-              </Link>
-            </p>
-          </fieldset>
-        </form>
+              <div className="divider text-gray-400"> OR</div>
+              <button
+                onClick={handleGoogleLogin}
+                className="btn btn-outline text-blue-400 "
+              >
+                <FcGoogle />
+                Sign in with Google
+              </button>
+              <p className="font-semibold text-center">
+                Don't have an Account ?{" "}
+                <Link to="/auth/register" className="text-secondary">
+                  Register
+                </Link>
+              </p>
+            </fieldset>
+          </form>
+        </div>
       </div>
+      <Footer />
     </div>
   );
 };
