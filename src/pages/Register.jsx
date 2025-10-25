@@ -75,7 +75,7 @@ const Register = () => {
   const handleGoogleRegister = () => {
     googleLogin()
       .then((result) => {
-        toast.success(`Welcome, ${result.user.displayName || "user"}!`);
+        toast.success(`Welcome ${result.user.displayName || "user"}!`);
         navigate("/");
       })
       .catch((error) => {

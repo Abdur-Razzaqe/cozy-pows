@@ -145,9 +145,10 @@ const Navbar = () => {
               <div className="relative group cursor-pointer">
                 {user.photoURL ? (
                   <img
-                    src={user.photoURL || <img src={icon} />}
+                    src={user.photoURL}
                     alt="User"
-                    className="rounded-full w-8 h-8 border border-gray-300"
+                    onError={(e) => (e.target.src = icon)}
+                    className="rounded-full w-9 h-9 border border-gray-300 object-cover"
                   />
                 ) : (
                   <div className="rounded-full w-8 h-8 border border-gray-300 flex justify-center items-center text-sm font-semibold">
@@ -164,7 +165,7 @@ const Navbar = () => {
 
               <button
                 onClick={handleLogout}
-                className="btn px-2 py-1 md:px-4 md:py-2 text-lg btn-outline"
+                className="w-full sm:w-auto px-5  py-2  font-semibold text-white rounded-lg bg-blue-500 shadow-md hover:shadow-lg hover:bg-blue-600 transition-colors duration-200  text-center cursor-pointer "
               >
                 Logout
               </button>
@@ -172,9 +173,8 @@ const Navbar = () => {
           ) : (
             <Link
               to="/auth/login"
-              className="btn px-2 py-1 md:px-4 md:py-2 text-lg btn-outline"
+              className="px-5 py-2 text-sm sm:text-base font-semibold text-white hover:bg-blue-600 rounded-lg bg-blue-500 transition-colors duration-200 w-full sm:w-auto cursor-pointer text-center "
             >
-              {" "}
               Login
             </Link>
           )}
