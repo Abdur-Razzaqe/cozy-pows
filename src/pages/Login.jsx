@@ -68,7 +68,7 @@ const Login = () => {
             toast.error("Too many failed attempts. Try again later");
             break;
           default:
-            toast.error("Login failed. Please check your credentials");
+            toast.error("Login failed. Please Registered first");
         }
       });
   };
